@@ -4,13 +4,13 @@ local misc = require("__pf-functions__/misc")
 local motor_ingredients = {
     { type = "item", name = "nickel-plate", amount = 2 },
     { type = "item", name = "copper-cable", amount = 2 },
-    { type = "item", name = "iron-stick", amount = 1 }
+    { type = "item", name = "iron-stick",   amount = 1 }
 }
 if misc.difficulty == 3 then
     motor_ingredients = {
         { type = "item", name = "electromagnetic-coil", amount = 3 },
-        { type = "item", name = "iron-gear-wheel",  amount = 1 },
-        { type = "item", name = "iron-stick",       amount = 1 }
+        { type = "item", name = "iron-gear-wheel",      amount = 1 },
+        { type = "item", name = "iron-stick",           amount = 1 }
     }
 end
 
@@ -36,7 +36,7 @@ data:extend({
         categories = { "crafting" },
         ingredients = {
             { type = "item", name = "nickel-plate", amount = 2 },
-            { type = "item", name = "iron-plate", amount = 2 }
+            { type = "item", name = "iron-plate",   amount = 2 }
         },
         results = {
             { type = "item", name = "invar-precursor", amount = 1 }
@@ -63,7 +63,7 @@ data:extend({
     {
         type = "recipe",
         name = "electric-motor",
-        categories = mods["space-age"] and { "crafting", "electromagnetics" } or { "crafting" },
+        categories = { "crafting" },
         ingredients = motor_ingredients,
         results = {
             { type = "item", name = "electric-motor", amount = 1 }
@@ -78,8 +78,8 @@ data:extend({
         name = "high-pressure-valve",
         categories = { "advanced-crafting" },
         ingredients = {
-            { type = "item", name = "invar-plate", amount = 1 },
-            { type = "item", name = "pipe",     amount = 2 },
+            { type = "item", name = "invar-plate",  amount = 1 },
+            { type = "item", name = "pipe",         amount = 2 },
             { type = "item", name = "copper-plate", amount = 2 }
         },
         results = {
@@ -141,7 +141,7 @@ if mods["space-age"] then
                 { type = "item", name = mods["scrap-industry"] and "invar-scrap" or "invar-precursor", amount = 1 }
             },
             results = {
-                { type = "item", name = mods["scrap-industry"] and "iron-scrap" or "iron-ore", amount = 1, independent_probability = 0.12 },
+                { type = "item", name = mods["scrap-industry"] and "iron-scrap" or "iron-ore",     amount = 1, independent_probability = 0.12 },
                 { type = "item", name = mods["scrap-industry"] and "nickel-scrap" or "nickel-ore", amount = 1, independent_probability = 0.12 }
             },
             subgroup = "fulgora-processes",
@@ -165,7 +165,7 @@ if mods["space-age"] then
             categories = { "metallurgy" },
             ingredients = {
                 { type = "item", name = "nickel-ore", amount = 50 },
-                { type = "item", name = "calcite", amount = 1 }
+                { type = "item", name = "calcite",    amount = 1 }
             },
             results = {
                 { type = "fluid", name = "molten-nickel", amount = 500, fluidbox_multiplier = 10 }
@@ -185,12 +185,12 @@ if mods["space-age"] then
             order = "a[melting]-a[lava-b]",
             categories = { "metallurgy" },
             ingredients = {
-                { type = "fluid", name = "lava", amount = 500, fluidbox_multiplier = 10 },
-                { type = "item", name = "calcite", amount = 1 }
+                { type = "fluid", name = "lava",    amount = 500, fluidbox_multiplier = 10 },
+                { type = "item",  name = "calcite", amount = 1 }
             },
             results = {
                 { type = "fluid", name = "molten-nickel", amount = 250, fluidbox_multiplier = 10 },
-                { type = "item", name = "stone",      amount = 15 },
+                { type = "item",  name = "stone",         amount = 15 },
             },
             auto_recycle = false,
             energy_required = 16,
@@ -225,7 +225,7 @@ if mods["space-age"] then
             order = "b[casting]-bd",
             categories = { "metallurgy" },
             ingredients = {
-                { type = "fluid", name = "molten-iron", amount = 12, fluidbox_multiplier = 10 },
+                { type = "fluid", name = "molten-iron",   amount = 12, fluidbox_multiplier = 10 },
                 { type = "fluid", name = "molten-nickel", amount = 12, fluidbox_multiplier = 10 },
             },
             results = {
@@ -247,12 +247,12 @@ if mods["space-age"] then
             categories = { "metallurgy" },
             ingredients = {
                 { type = "fluid", name = "sulfuric-acid", amount = 200, fluidbox_multiplier = 10 },
-                { type = "item", name = "malachite",  amount = 50 },
-                { type = "item", name = "calcite",    amount = 2 },
+                { type = "item",  name = "malachite",     amount = 50 },
+                { type = "item",  name = "calcite",       amount = 2 },
             },
             results = {
                 { type = "item", name = "copper-ore", amount = 35 },
-                { type = "item", name = "carbon", amount = 10 }
+                { type = "item", name = "carbon",     amount = 10 }
             },
             auto_recycle = false,
             energy_required = 20,
@@ -270,7 +270,7 @@ if mods["space-age"] then
             categories = { "organic" },
             ingredients = {
                 { type = "item", name = mods["BrassTacksMk2"] and "iron-bacteria" or "copper-bacteria", amount = 3 },
-                { type = "item", name = "philosophers-hormone",                                     amount = 1 },
+                { type = "item", name = "philosophers-hormone",                                         amount = 1 },
             },
             results = {
                 { type = "item", name = "nickel-bacteria", amount = 3, always_fresh = true }
@@ -308,9 +308,9 @@ if mods["space-age"] then
                 order = "n",
                 categories = { "synthesis" },
                 ingredients = {
-                    { type = "item", name = "carbon",           amount = 5 },
+                    { type = "item",  name = "carbon",              amount = 5 },
                     { type = "fluid", name = "ammoniacal-solution", amount = 100 },
-                    { type = "fluid", name = "petroleum-gas",   amount = 25 },
+                    { type = "fluid", name = "petroleum-gas",       amount = 25 },
                 },
                 results = {
                     { type = "item", name = "nickel-ore", amount = 5 }
@@ -336,7 +336,7 @@ if mods["space-age"] then
                     { type = "item", name = "metallic-asteroid-chunk", amount = 1 },
                 },
                 results = {
-                    { type = "item", name = "nickel-ore",          amount = 5 },
+                    { type = "item", name = "nickel-ore",              amount = 5 },
                     { type = "item", name = "metallic-asteroid-chunk", amount = 1, independent_probability = 0.05 }
                 },
                 energy_required = 5,
@@ -559,7 +559,7 @@ if misc.difficulty == 3 or not mods["space-age"] then
             name = "cooling-fan",
             categories = { "crafting" },
             ingredients = {
-                { type = "item", name = "plastic-bar", amount = 4 },
+                { type = "item", name = "plastic-bar",    amount = 4 },
                 { type = "item", name = "electric-motor", amount = 1 }
             },
             results = {
@@ -596,8 +596,8 @@ data:extend({
         categories = { "crafting" },
         ingredients = {
             { type = "item", name = "high-pressure-valve", amount = 1 },
-            { type = "item", name = "electric-motor",  amount = 1 },
-            { type = "item", name = "electronic-circuit", amount = 1 }
+            { type = "item", name = "electric-motor",      amount = 1 },
+            { type = "item", name = "electronic-circuit",  amount = 1 }
         },
         results = {
             { type = "item", name = "fluid-regulator", amount = 1 }
@@ -612,8 +612,8 @@ data:extend({
         name = "motorized-arm",
         categories = mods["RoboticsFacility"] and { "robotics" } or { "crafting" },
         ingredients = {
-            { type = "item", name = "iron-stick",     amount = 6 },
-            { type = "item", name = "electric-motor", amount = 2 },
+            { type = "item", name = "iron-stick",         amount = 6 },
+            { type = "item", name = "electric-motor",     amount = 2 },
             { type = "item", name = "electronic-circuit", amount = 1 }
         },
         results = {
@@ -630,9 +630,9 @@ data:extend({
         categories = { "advanced-crafting" },
         ingredients = {
             { type = "item", name = "high-pressure-valve", amount = 2 },
-            { type = "item", name = "motorized-arm",   amount = 1 },
-            { type = "item", name = "iron-gear-wheel", amount = 5 },
-            { type = "item", name = "invar-plate",     amount = 2 }
+            { type = "item", name = "motorized-arm",       amount = 1 },
+            { type = "item", name = "iron-gear-wheel",     amount = 5 },
+            { type = "item", name = "invar-plate",         amount = 2 }
         },
         results = {
             { type = "item", name = "gimbaled-rocket-engine", amount = 1 }
@@ -715,8 +715,8 @@ if mods["space-age"] then
             name = "skeletal-bioculture",
             categories = { "organic" },
             ingredients = {
-                { type = "item", name = "stem-cells",       amount = 1 },
-                { type = "item", name = "iron-bacteria",    amount = 1 },
+                { type = "item", name = "stem-cells",           amount = 1 },
+                { type = "item", name = "iron-bacteria",        amount = 1 },
                 { type = "item", name = "philosophers-hormone", amount = 1 },
             },
             results = {
@@ -737,9 +737,9 @@ if mods["space-age"] then
             name = "musculoskeletal-bioculture",
             categories = { "organic" },
             ingredients = {
-                { type = "item", name = "stem-cells",      amount = 1 },
-                { type = "item", name = "nickel-bacteria", amount = 1 },
-                { type = "item", name = "bioflux",         amount = 1 },
+                { type = "item", name = "stem-cells",          amount = 1 },
+                { type = "item", name = "nickel-bacteria",     amount = 1 },
+                { type = "item", name = "bioflux",             amount = 1 },
                 { type = "item", name = "skeletal-bioculture", amount = mods["BrassTacksMk2"] and 1 or 2 },
             },
             results = {
@@ -760,8 +760,8 @@ if mods["space-age"] then
             name = "vascular-bioculture",
             categories = { "organic" },
             ingredients = {
-                { type = "item", name = "stem-cells",       amount = 1 },
-                { type = "item", name = "copper-bacteria",  amount = 1 },
+                { type = "item", name = "stem-cells",           amount = 1 },
+                { type = "item", name = "copper-bacteria",      amount = 1 },
                 { type = "item", name = "philosophers-hormone", amount = 1 },
             },
             results = {
@@ -782,9 +782,9 @@ if mods["space-age"] then
             name = "cardiac-bioculture",
             categories = { "organic" },
             ingredients = {
-                { type = "item", name = "stem-cells",      amount = 1 },
-                { type = "item", name = "nickel-bacteria", amount = 1 },
-                { type = "item", name = "bioflux",         amount = 1 },
+                { type = "item", name = "stem-cells",          amount = 1 },
+                { type = "item", name = "nickel-bacteria",     amount = 1 },
+                { type = "item", name = "bioflux",             amount = 1 },
                 { type = "item", name = "vascular-bioculture", amount = 1 },
             },
             results = {
@@ -809,9 +809,9 @@ if mods["space-age"] then
                 name = "vestibular-bioculture",
                 categories = { "organic" },
                 ingredients = {
-                    { type = "item", name = "stem-cells",      amount = 1 },
-                    { type = "item", name = "zinc-bacteria",   amount = 1 },
-                    { type = "item", name = "bioflux",         amount = 1 },
+                    { type = "item", name = "stem-cells",          amount = 1 },
+                    { type = "item", name = "zinc-bacteria",       amount = 1 },
+                    { type = "item", name = "bioflux",             amount = 1 },
                     { type = "item", name = "vascular-bioculture", amount = 1 },
                 },
                 results = {
@@ -841,7 +841,7 @@ data:extend({
         ingredients = {
             { type = "item", name = "steel-plate", amount = 1 },
             { type = "item", name = "invar-plate", amount = 1 },
-            { type = "item", name = "iron-stick", amount = 4 }
+            { type = "item", name = "iron-stick",  amount = 4 }
         },
         results = {
             { type = "item", name = "ambifacient-lunar-waneshaft", amount = 1 }
@@ -857,9 +857,9 @@ data:extend({
         name = "grabber",
         categories = mods["RoboticsFacility"] and { "robotics" } or { "crafting" },
         ingredients = {
-            { type = "item", name = "motorized-arm",    amount = 3 },
+            { type = "item", name = "motorized-arm",        amount = 3 },
             { type = "item", name = "electric-engine-unit", amount = 1 },
-            { type = "item", name = "iron-gear-wheel",  amount = 6 }
+            { type = "item", name = "iron-gear-wheel",      amount = 6 }
         },
         results = {
             { type = "item", name = "grabber", amount = 1 }
@@ -892,7 +892,7 @@ if mods["space-age"] then
             categories = { "cryogenics" },
             ingredients = {
                 { type = "item", name = "cardiac-bioculture", amount = 1 },
-                { type = "item", name = "ice",            amount = 1 }
+                { type = "item", name = "ice",                amount = 1 }
             },
             results = {
                 { type = "item", name = "cardiac-bioculture", amount = 1, always_fresh = true }
@@ -932,10 +932,10 @@ if mods["space-age"] then
                 { type = "item", name = "mutagenic-sludge", amount = 1, ignored_by_stats = 1 }
             },
             results = {
-                { type = "item", name = "mutagenic-sludge", amount = 1, ignored_by_stats = 1,  ignored_by_productivity = 0, independent_probability = 0.55 },
-                { type = "item", name = "iron-bacteria", amount = 1, independent_probability = 0.1 },
-                { type = "item", name = "copper-bacteria", amount = 1, independent_probability = 0.1 },
-                { type = "item", name = "nickel-bacteria", amount = 1, independent_probability = 0.05 },
+                { type = "item", name = "mutagenic-sludge", amount = 1, ignored_by_stats = 1,          ignored_by_productivity = 0, independent_probability = 0.55 },
+                { type = "item", name = "iron-bacteria",    amount = 1, independent_probability = 0.1 },
+                { type = "item", name = "copper-bacteria",  amount = 1, independent_probability = 0.1 },
+                { type = "item", name = "nickel-bacteria",  amount = 1, independent_probability = 0.05 },
             },
             auto_recycle = false,
             energy_required = 5,
@@ -966,12 +966,12 @@ if mods["space-age"] then
             },
             categories = { "organic" },
             ingredients = {
-                { type = "item", name = "mutagenic-sludge", amount = 1, ignored_by_stats = 1 },
+                { type = "item", name = "mutagenic-sludge",     amount = 1, ignored_by_stats = 1 },
                 { type = "item", name = "philosophers-hormone", amount = 10 }
             },
             results = {
                 { type = "item", name = "mutagenic-sludge", amount = 1, ignored_by_stats = 1, ignored_by_productivity = 0, independent_probability = 0.25, always_fresh = true },
-                { type = "item", name = "spoilage",     amount = 1 }
+                { type = "item", name = "spoilage",         amount = 1 }
             },
             auto_recycle = false,
             energy_required = 3,
@@ -1005,9 +1005,9 @@ if mods["space-age"] then
             categories = { "advanced-crafting" },
             ingredients = {
                 { type = "item", name = mods["bztitanium"] and "self-regulating-valve" or "high-pressure-valve", amount = 6 },
-                { type = "item", name = "fluid-regulator",                                                   amount = 6 },
-                { type = "item", name = "vascular-bioculture",                                               amount = 6 },
-                { type = "item", name = "bioflux",                                                           amount = 6 }
+                { type = "item", name = "fluid-regulator",                                                       amount = 6 },
+                { type = "item", name = "vascular-bioculture",                                                   amount = 6 },
+                { type = "item", name = "bioflux",                                                               amount = 6 }
             },
             results = {
                 { type = "item", name = "non-reversible-tremie-pipe", amount = 1 }
@@ -1061,7 +1061,7 @@ if mods["space-age"] then
             icon_size = 64,
             order = "c[advanced-intermediates]-2a3",
             ingredients = {
-                { type = "item", name = "epip-eimert-elbisrever-non",                                          amount = 2 },
+                { type = "item", name = "epip-eimert-elbisrever-non",                                              amount = 2 },
                 { type = "item", name = mods["LasingAroundMk2"] and "perpendicular-processor" or "electric-motor", amount = mods["LasingAroundMk2"] and 1 or 6 }
             },
             results = {
@@ -1088,7 +1088,7 @@ if mods["space-age"] and mods["bztitanium"] then
             name = "nitinol-precursor",
             categories = { "crafting" },
             ingredients = {
-                { type = "item", name = "nickel-plate", amount = 5 },
+                { type = "item", name = "nickel-plate",   amount = 5 },
                 { type = "item", name = "titanium-plate", amount = 1 }
             },
             results = {
@@ -1124,9 +1124,9 @@ if mods["space-age"] and mods["bztitanium"] then
             name = "nitinol-plate-in-space",
             categories = { "metallurgy" },
             ingredients = {
-                { type = "item", name = "nitinol-precursor",    amount = 10 },
-                { type = "item", name = "metallic-asteroid-chunk", amount = 1 },
-                { type = "fluid", name = "vacuum",              amount = 5 }
+                { type = "item",  name = "nitinol-precursor",       amount = 10 },
+                { type = "item",  name = "metallic-asteroid-chunk", amount = 1 },
+                { type = "fluid", name = "vacuum",                  amount = 5 }
             },
             results = {
                 { type = "item", name = "nitinol-plate", amount = 10 }
@@ -1148,8 +1148,8 @@ if mods["space-age"] and mods["bztitanium"] then
             categories = { "advanced-crafting" },
             ingredients = {
                 { type = "item", name = "high-pressure-valve", amount = 1 },
-                { type = "item", name = "nitinol-plate",   amount = 1 },
-                { type = "item", name = "pipe",            amount = 3 }
+                { type = "item", name = "nitinol-plate",       amount = 1 },
+                { type = "item", name = "pipe",                amount = 3 }
             },
             results = {
                 { type = "item", name = "self-regulating-valve", amount = 1 }
@@ -1183,9 +1183,9 @@ if mods["space-age"] and mods["castra"] then
             },
             categories = { "advanced-crafting" },
             ingredients = {
-                { type = "item", name = "invar-plate",                                          amount = 1 },
+                { type = "item", name = "invar-plate",                                              amount = 1 },
                 { type = "item", name = mods["BrassTacksMk2"] and "galvanized-rod" or "iron-stick", amount = 4 },
-                { type = "item", name = "gunpowder",                                            amount = 5 }
+                { type = "item", name = "gunpowder",                                                amount = 5 }
             },
             results = {
                 { type = "item", name = "ambifacient-lunar-waneshaft", amount = 1 }
