@@ -242,6 +242,8 @@ if misc.difficulty == 3 then
     data:extend({cooling_2})
     tm.AddUnlock("cryogenic-plant", "radiative-fluoroketone-cooling", "fluoroketone-cooling")
     rm.MultiplyRecipe("fluoroketone-cooling", 50)
+    rm.MultiplyRecipe("radiative-fluoroketone-cooling", 10)
+    rm.AddIngredient("radiative-fluoroketone-cooling", "fluoroketone-hot", 1)
     rm.AddIngredient("fluoroketone-cooling", "cooling-fan", 1)
 end
 
