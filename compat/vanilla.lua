@@ -262,7 +262,7 @@ end
 if misc.difficulty == 3 then
     rm.AddIngredient("logistic-robot", "grabber", 5) --lmao. get crafting, bot players.
     rm.AddIngredient("construction-robot", "grabber", 1)
-else
+elseif misc.difficulty == 2
     rm.AddIngredient("logistic-robot", "motorized-arm", 1)
     rm.AddIngredient("construction-robot", "motorized-arm", 1)
 end
