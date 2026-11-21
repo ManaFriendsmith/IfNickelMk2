@@ -50,8 +50,7 @@ if mods["ThemTharHillsMk2"] and misc.difficulty == 2 then
 end
 
 if misc.difficulty > 1 then
-    --this is a little mean, but in space age you can reduce the nickel demand to near nothing with EM plants making motors.
-    rm.AddIngredient("electric-engine-unit", "electromagnetic-coil", mods["space-age"] and 10 or 6)
+    rm.AddIngredient("electric-engine-unit", "electromagnetic-coil", 10)
     if misc.difficulty == 3 then
         tm.AddUnlock("electronics", "electromagnetic-coil", "-electric-motor")
     else
@@ -62,7 +61,7 @@ if misc.difficulty > 1 then
         end
     end
 else
-    rm.AddIngredient("electric-engine-unit", "nickel-plate", 6)
+    rm.AddIngredient("electric-engine-unit", "nickel-plate", mods["space-age"] and 6 or 10)
 end
 
 if rm.GetIngredientCount("battery", "lead-plate") == 0 then
