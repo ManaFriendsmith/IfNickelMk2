@@ -379,7 +379,7 @@ if tune_up_data then
             categories = { "purification" },
             count = 5,
             energy_required = 1,
-            ingredients = { { { "nickel-ore", 5 }, { "stone", 1 }, { "sulfuric-acid", 25 } } }
+            ingredients = { { { "nickel-ore", 5 }, { "stone", 1 }, { "nitric-acid", 25 } }, { { "nickel-ore", 5 }, { "stone", 1 }, { "sulfuric-acid", 25 } } }
         }
     end
 
@@ -402,63 +402,77 @@ if tune_up_data then
         categories = { "purification" },
         count = 10,
         energy_required = 10,
-        ingredients = { { { "nickel-plate", 5 }, { "sulfuric-acid", 50 }, { "calcite", 1 } }, { { "stone", 1 }, { "nickel-ore", 5 } } }
+        ingredients = { { { "nickel-plate", 5 }, { "nitric-acid", 50 }, { "calcite", 1 } }, { { "nickel-plate", 5 }, { "sulfuric-acid", 50 }, { "calcite", 1 } }, { { "stone", 1 }, { "nickel-ore", 5 } } }
     }
 
     tune_up_data.recipes["invar-plate"] = {
         categories = { "purification" },
         count = 10,
         energy_required = 10,
-        ingredients = { { { "invar-plate", 5 }, { "sulfuric-acid", 50 }, { "calcite", 1 } }, { { "stone", 1 }, { "nickel-ore", 10 }, { "iron-ore", 10 } } }
+        ingredients = { { { "invar-plate", 5 }, { "sulfuric-acid", 200 }, { "calcite", 1 } }, { { "stone", 1 }, { "nickel-ore", 20 }, { "iron-ore", 20 } } }
     }
 
     tune_up_data.recipes["electric-motor"] = {
         categories = { "tuning-up" },
         count = 2,
         energy_required = 2,
-        ingredients = { { { "electromagnetic-coil", misc.difficulty * 3 } }, { { "electronic-circuit", 2 } } }
+        ingredients = { { { "electromagnetic-coil", misc.difficulty * 3 } }, { { "electronic-circuit", 2 } } },
+        scrap_types = { { "electrical-scrap", 1 } },
+        scrap_yield = 4
     }
 
     tune_up_data.recipes["high-pressure-valve"] = {
         categories = { "tuning-up" },
         count = 1,
         energy_required = 2,
-        ingredients = { { { "invar-plate", 1 }, { "galvanized-tubing", 1 } }, { { "invar-plate", 1 }, { "pipe", 1 } } }
+        ingredients = { { { "invar-plate", 1 }, { "galvanized-tubing", 3 } }, { { "invar-plate", 1 }, { "pipe", 3 } } },
+        scrap_types = { { "plumbing-scrap", 1 }, { "metal-scrap", 1 } },
+        scrap_yield = 6
     }
 
     tune_up_data.recipes["cooling-fan"] = {
         categories = { "tuning-up" },
         count = 1,
         energy_required = 1,
-        ingredients = { { { "malleable-logarithmic-casing", 1 }, { "plastic-bar", 1 } }, { { "plastic-bar", 2 }, { "gold-wire", 2 } }, { { "plastic-bar", 2 }, { "copper-wire", 2 } } }
+        ingredients = { { { "malleable-logarithmic-casing", 1 }, { "plastic-bar", 1 } }, { { "plastic-bar", 2 }, { "gold-wire", 2 } }, { { "plastic-bar", 2 }, { "copper-wire", 2 } } },
+        scrap_types = { { "electronic-scrap", 1 } },
+        scrap_yield = 0.2
     }
 
     tune_up_data.recipes["electromagnetic-coil"] = {
         categories = { "tuning-up" },
         count = 2,
         energy_required = 1,
-        ingredients = { { { "nickel-plate", 1 }, { "gold-wire", 1 } }, { { "nickel-plate", 1 }, { "tinned-cable", 1 } }, { { "nickel-plate", 1 } } }
+        ingredients = { { { "nickel-plate", 1 }, { "gold-wire", 1 } }, { { "nickel-plate", 1 }, { "tinned-cable", 1 } }, { { "nickel-plate", 1 } } },
+        scrap_types = { { "electrical-scrap", 1 } },
+        scrap_yield = 1
     }
 
     tune_up_data.recipes["fluid-regulator"] = {
         categories = { "tuning-up" },
         count = 2,
         energy_required = 1,
-        ingredients = { { { "galvanized-tubing", 2 }, { "stepper-motor", 1 } }, { { "pipe", 2 }, { "stepper-motor", 1 } }, { { "galvanized-tubing", 2 }, { "advanced-circuit", 1 } }, { { "pipe", 2 }, { "advanced-circuit", 1 } } }
+        ingredients = { { { "galvanized-tubing", 5 }, { "stepper-motor", 1 } }, { { "pipe", 5 }, { "stepper-motor", 1 } }, { { "galvanized-tubing", 5 }, { "advanced-circuit", 1 } }, { { "pipe", 5 }, { "advanced-circuit", 1 } } },
+        scrap_types = { { "plumbing-scrap", 1 }, { "robotic-scrap", 2 } },
+        scrap_yield = 7
     }
 
     tune_up_data.recipes["motorized-arm"] = {
         categories = { "tuning-up" },
         count = 1,
         energy_required = 1,
-        ingredients = { { { "stepper-motor", 2 } }, { { "advanced-circuit", 2 } } }
+        ingredients = { { { "stepper-motor", 2 } }, { { "advanced-circuit", 2 } } },
+        scrap_types = { { "robotic-scrap", 1 } },
+        scrap_yield = 10
     }
 
     tune_up_data.recipes["gimbaled-rocket-engine"] = {
         categories = { "tuning-up" },
         count = 1,
         energy_required = 1,
-        ingredients = { { { "high-pressure-valve", 2 }, { "nitinol-plate", 1 } }, { { "high-pressure-valve", 2 } } }
+        ingredients = { { { "high-pressure-valve", 2 }, { "nitinol-plate", 1 } }, { { "high-pressure-valve", 2 } } },
+        scrap_types = { { "plumbing-scrap", 2 }, { "mechanical-scrap", 1 } },
+        scrap_yield = 15
     }
 
     tune_up_data.recipes["stem-cells"] = {
@@ -513,8 +527,9 @@ if tune_up_data then
         categories = { "tuning-up" },
         count = 1,
         energy_required = 3,
-        result_is_always_fresh = true,
-        ingredients = { { { "molten-nickel", 25 }, { "linkages", 1 } }, { { "nickel-plate", 2 }, { "linkages", 1 } }, { { "molten-nickel", 25 }, { "iron-stick", 2 } }, { { "nickel-plate", 2 }, { "iron-stick", 2 } } }
+        ingredients = { { { "molten-nickel", 40 }, { "linkages", 1 } }, { { "nickel-plate", 3 }, { "linkages", 1 } }, { { "molten-nickel", 40 }, { "iron-stick", 2 } }, { { "nickel-plate", 3 }, { "iron-stick", 2 } } },
+        scrap_types = { { "metal-scrap", 4 }, { "mechanical-scrap", 1 } },
+        scrap_yield = 3
     }
 
     tune_up_data.recipes["grabber"] = {
@@ -522,31 +537,34 @@ if tune_up_data then
         count = 1,
         energy_required = 3,
         result_is_always_fresh = true,
-        ingredients = { { { "differential-girdlespring", 2 }, { "advanced-circuit", 2 } }, { { "complex-joint", 2 }, { "advanced-circuit", 2 } }, { { "electric-motor", 10 }, { "advanced-circuit", 2 } } }
+        ingredients = { { { "differential-girdlespring", 2 }, { "advanced-circuit", 3 } }, { { "complex-joint", 2 }, { "advanced-circuit", 3 } }, { { "electric-motor", 10 }, { "advanced-circuit", 3 } } },
+        scrap_types = { { "robotic-scrap", 1 } },
+        scrap_yield = 35
     }
 
     tune_up_data.recipes["nitinol-plate"] = {
         categories = { "purification" },
         count = 8,
         energy_required = 10,
-        result_is_always_fresh = true,
-        ingredients = { { { "nitinol-plate", 2 }, { "calcite", 1 }, { "sulfuric-acid", 50 }, { "vacuum", 5 } } }
+        ingredients = { { { "nitinol-plate", 2 }, { "calcite", 1 }, { "sulfuric-acid", 100 }, { "vacuum", 5 } } },
     }
 
     tune_up_data.recipes["self-regulating-valve"] = {
         categories = { "tuning-up" },
         count = 8,
         energy_required = 10,
-        result_is_always_fresh = true,
-        ingredients = { { { "high-pressure-valve", 1 } } }
+        ingredients = { { { "high-pressure-valve", 1 }, { "spring", 1 } }, { { "high-pressure-valve", 1 }, { "nickel-plate", 1 } } },
+        scrap_types = { { "plumbing-scrap", 1 } },
+        scrap_yield = 8
     }
 
     tune_up_data.recipes["non-reversible-tremie-pipe"] = {
         categories = { "tuning-up" },
         count = 1,
         energy_required = 4,
-        result_is_always_fresh = true,
-        ingredients = { { { "self-regulating-valve", 1 } }, { { "cardiac-bioculture", 1 } } }
+        ingredients = { { { "self-regulating-valve", 2 }, {"stepper-motor", 3} }, { { "cardiac-bioculture", 6 }, {"stepper-motor", 3} }, { { "self-regulating-valve", 2 }, {"electric-motor", 6} }, { { "cardiac-bioculture", 6 }, {"electric-motor", 6} } },
+        scrap_types = { { "plumbing-scrap", 2 }, { "robotic-scrap", 1 } },
+        scrap_yield = 35
     }
 end
 

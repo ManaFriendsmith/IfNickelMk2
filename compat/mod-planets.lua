@@ -42,12 +42,12 @@ end
 --mods that just use vanilla-like ore generation will not get special design effort
 if mods["tenebris"] then
     data.raw.planet["tenebris"].map_gen_settings.autoplace_controls["nickel-ore"] = {}
-    data.raw.planet["tenebris"].map_gen_settings.autoplace_settings.entity.settings["nickel-ore"] = {}    
+    data.raw.planet["tenebris"].map_gen_settings.autoplace_settings.entity.settings["nickel-ore"] = {}
 end
 
 if mods["terrapalus"] then
     data.raw.planet["terrapalus"].map_gen_settings.autoplace_controls["nickel-ore"] = {}
-    data.raw.planet["terrapalus"].map_gen_settings.autoplace_settings.entity.settings["nickel-ore"] = {}    
+    data.raw.planet["terrapalus"].map_gen_settings.autoplace_settings.entity.settings["nickel-ore"] = {}
 end
 
 if mods["maraxsis"] then
