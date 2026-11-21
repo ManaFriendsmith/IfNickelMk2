@@ -173,7 +173,7 @@ end
 
 if misc.difficulty == 3 then
     rm.AddProduct("scrap-recycling", {type="item", name="ambifacient-lunar-waneshaft", amount=1, independent_probability=0.02})
-    
+
     --this plus LDS should be plenty of invar for anything you need invar for without needing to make more from nickel.
 
     --needs more motor chance because
@@ -225,6 +225,11 @@ if misc.difficulty == 3 then
     for k, v in pairs(data.raw["cargo-landing-pad"]["cargo-landing-pad"].flags) do
         if v == "no-automated-item-insertion" then
             table.remove(data.raw["cargo-landing-pad"]["cargo-landing-pad"].flags, k)
+        end
+    end
+    for k, v in pairs(data.raw["cargo-bay"]["landing-pad-unloading-bay"].flags) do
+        if v == "no-automated-item-insertion" then
+            table.remove(data.raw["cargo-bay"]["landing-pad-unloading-bay"].flags, k)
         end
     end
 
