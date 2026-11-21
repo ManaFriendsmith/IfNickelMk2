@@ -33,7 +33,7 @@ if misc.difficulty > 1 and mods["BrassTacksMk2"] then
     if misc.difficulty == 3 then
         tm.AddUnlock("electric-engine", "grabber")
     end
-elseif difficulty == 3 then
+elseif misc.difficulty == 3 then
     data.raw.technology["electric-engine"].icon = "__IfNickelMk2__/graphics/technology/mechanical-engineering-2.png"
     data.raw.technology["electric-engine"].localised_name = {"technology-name.mechanical-engineering-2"}
     data.raw.technology["electric-engine"].localised_description = {"technology-description.mechanical-engineering-2"}
@@ -88,7 +88,7 @@ if misc.difficulty > 1 then
         rm.ReplaceIngredientProportional("hardened-hull", "iron-plate", "invar-plate")
         if misc.difficulty == 2 then
             tm.AddPrerequisite("hardened-hull", "invar-processing")
-        end            
+        end
     end
 
     if mods["space-age"] and mods["LunarLandings"] then
@@ -253,7 +253,7 @@ if not (mods["ThemTharHillsMk2"] and misc.difficulty > 1) then
     rm.AddIngredient("storage-chest", "electric-motor", 1)
     rm.AddIngredient("active-provider-chest", "electric-motor", 1)
     rm.AddIngredient("buffer-chest", "electric-motor", 1)
-    rm.AddIngredient("requester-chest", "electric-motor", 1)    
+    rm.AddIngredient("requester-chest", "electric-motor", 1)
 
     if misc.difficulty > 1 then
         rm.AddIngredient("roboport", "electromagnetic-coil", 25)
@@ -455,3 +455,22 @@ else
 end
 
 rm.ReplaceIngredientProportional("flamethrower-turret", "steel-plate", "invar-plate", 1, 10)
+
+--TUNER
+if tune_up_data then
+    if mods["tuner-upper"] and settings.startup["tuner-upper-byproducts"].value == "Standardised" then
+        rm.AddProduct("plumbing-scrap-recycling", { type = "item", name = "high-pressure-valve", amount = 1, independent_probability = 0.05 })
+        tune_up_data.scrap_values["plumbing-scrap"] = tune_up_data.scrap_values["plumbing-scrap"] + 0.75
+
+        rm.AddProduct("electrical-scrap-recycling", { type = "item", name = misc.difficulty == 3 and "electromagnetic-coil" or "nickel-plate", amount = 1, independent_probability = 0.05 })
+        tune_up_data.scrap_values["electrical-scrap"] = tune_up_data.scrap_values["electrical-scrap"] + 0.1
+
+        rm.AddProduct("mechanical-scrap-recycling", { type = "item", name = "electric-motor", amount = 1, independent_probability = 0.02 })
+        tune_up_data.scrap_values["mechanical-scrap"] = tune_up_data.scrap_values["mechanical-scrap"] + 0.1
+
+        if misc.difficulty > 1 then
+            rm.AddProduct("robotic-scrap-recycling", { type = "item", name = "motorized-arm", amount = 1, independent_probability = 0.01 })
+            tune_up_data.scrap_values["robotic-scrap"] = tune_up_data.scrap_values["robotic-scrap"] + 0.1
+        end
+    end
+end
