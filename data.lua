@@ -10,3 +10,7 @@ require("prototypes/recipe")
 require("prototypes/technology")
 require("prototypes/achievement")
 require("prototypes/scrap-compat")
+
+if mods["AdequateAlternatives"] then
+    require("prototypes/adequate-alternatives")
+end

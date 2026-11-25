@@ -131,3 +131,47 @@ end
 if mods["pf-beacon-rework"] then
     rm.ReplaceIngredientProportional("external-drive-unit", "pipe", "high-pressure-valve", misc.difficulty == 3 and 0.4 or 0.2)
 end
+
+if mods["AdequateAlternatives"] then
+
+    rm.AddIngredient("linkage-inserter", "electric-motor", 1)
+
+    if not data.raw.item["galvanized-tubing"] then
+        rm.AddIngredient("hand-assembler", "high-pressure-valve", 1)
+    end
+
+    if misc.difficulty > 1 then
+        rm.AddIngredient("stabilized-assembler", "fluid-regulator", 1)
+        rm.AddIngredient("hand-assembler", "motorized-arm", 3)
+    else
+        rm.AddIngredient("stabilized-assembler", "high-pressure-valve", 1)
+    end
+
+    rm.AddIngredient("spurving-engine", "non-reversible-tremie-pipe", 1)
+    tm.AddPrerequisite("spurving-engine", "tissue-cultivation")
+
+    rm.ReplaceIngredientProportional("difference-engine", "iron-stick", "electric-motor", 0.25)
+
+    if misc.difficulty == 3 then
+        rm.AddIngredient("scientific-logistic-robot", "production-science-pack", 5)
+        rm.AddIngredient("scientific-construction-robot", "utility-science-pack", 1)
+    elseif misc.difficulty == 2 then
+        rm.AddIngredient("scientific-logistic-robot", "logistic-science-pack", 1)
+        rm.AddIngredient("scientific-construction-robot", "automation-science-pack", 2)
+    end
+
+    if data.raw.item["bronze-plate"] and not data.raw.item["spring"] then
+        rm.AddIngredient("precision-arm", "bronze-plate", 1)
+    end
+
+    if data.raw.item["cooling-fan"] then
+        rm.AddIngredient("coke-module", "cooling-fan", 1)
+        if misc.difficulty == 2 then
+            rm.AddIngredient("hippie-module", "electric-motor", 2)
+        else
+            rm.AddIngredient("hippie-module", "electromagnetic-coil", 5)
+        end
+        rm.AddIngredient("mechanical-module", "high-pressure-valve", 1)
+        rm.ReplaceIngredientProportional("quantity-module", "plastic-bar", "cooling-fan", 0.5)
+    end
+end
