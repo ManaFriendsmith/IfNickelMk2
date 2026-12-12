@@ -3,6 +3,7 @@ local tm = require("__pf-functions__/technology-manipulation")
 local misc = require("__pf-functions__/misc")
 
 data.raw["mod-data"]["adequate-alternatives-techs"].data["rotary-valve"] = {name="rotary-valve", weight=5, gleba=5}
+data.raw["mod-data"]["adequate-alternatives-techs"].data["ferrous-wheel"] = {name="ferrous-wheel", weight=5, early=5, vulcanus=10}
 data.raw["mod-data"]["adequate-alternatives-techs"].data["invar-furnace"] = {name="invar-furnace", weight=5, early=5, vulcanus=5}
 data.raw["mod-data"]["adequate-alternatives-techs"].data["invar-rod"] = {name="invar-rod", weight=5, early=5, vulcanus=5}
 data.raw["mod-data"]["adequate-alternatives-techs"].data["torque-sharing"] = {name="torque-sharing", weight=5, early=5, vulcanus=5}
@@ -50,6 +51,49 @@ data:extend({
         unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
         effects = {
             {type = "unlock-recipe", recipe="rotary-valve"}
+        },
+        enabled = false
+    },
+
+    {
+        type = "recipe",
+        name = "ferrous-wheel",
+        icons = {
+            {
+                icon = data.raw.item["flywheel"] and misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/brass-balls.png") or "__base__/graphics/icons/iron-gear-wheel.png",
+                icon_size = 64
+            },
+            {
+                icon = "__IfNickelMk2__/graphics/icons/invar-plate.png",
+                icon_size = 64,
+                scale = 0.25,
+                shift = {8, -8}
+            }
+        },
+        categories = { "crafting" },
+        enabled = false,
+        allow_as_intermediate = false,
+        allow_decomposition = false,
+        energy_required = 1,
+        auto_recycle=false,
+        ingredients = {
+            { type = "item", name = "invar-plate", amount = 1 }
+        },
+        results = {
+            {type="item", name=data.raw.item["flywheel"] and "flywheel" or "iron-gear-wheel", amount=data.raw.item["flywheel"] and 1 or 2}
+        },
+        lasermill_dlc = { helium = -1, unlock = "ferrous-wheel" },
+        allow_productivity=true
+    },
+    {
+        type = "technology",
+        name = "ferrous-wheel",
+        icon = "__IfNickelMk2__/graphics/technology/invar-processing.png",
+        icon_size = 256,
+        prerequisites = {"invar-processing"},
+        unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+        effects = {
+            {type = "unlock-recipe", recipe="ferrous-wheel"}
         },
         enabled = false
     },
@@ -1141,7 +1185,7 @@ if mods["space-age"] then
                     { type = "item", name = "stem-cells", amount = 1 }
                 },
                 results = {
-                    { type = "item", name = "grabber", amount = 2 }
+                    { type = "item", name = "ambifacient-lunar-waneshaft", amount = 1 }
                 },
                 allow_productivity = true
             },
