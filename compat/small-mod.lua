@@ -152,6 +152,13 @@ if mods["AdequateAlternatives"] then
 
     rm.ReplaceIngredientProportional("difference-engine", "iron-stick", "electric-motor", 0.25)
 
+    rm.AddIngredient("stirling-engine", "high-pressure-valve")
+    if misc.difficulty > 1 and mods["BrassTacksMk2"] then
+        rm.RemoveIngredient("stirling-engine", "burner-inserter", 1)
+    else
+        rm.RemoveIngredient("stirling-engine", "iron-stick", 2)
+    end
+
     if misc.difficulty == 3 then
         rm.AddIngredient("scientific-logistic-robot", "production-science-pack", 5)
         rm.AddIngredient("scientific-construction-robot", "utility-science-pack", 1)
@@ -174,4 +181,19 @@ if mods["AdequateAlternatives"] then
         rm.AddIngredient("mechanical-module", "high-pressure-valve", 1)
         rm.ReplaceIngredientProportional("quantity-module", "plastic-bar", "cooling-fan", 0.5)
     end
+
+    if misc.difficulty == 3 then
+        rm.AddProduct("actual-automation-science", "automation-science-pack", 3)
+        data.raw.recipe["actual-automation-science"].energy_required = data.raw.recipe["actual-automation-science"].energy_required + 15
+    else
+        rm.AddProduct("actual-automation-science", "automation-science-pack", 2)
+        data.raw.recipe["actual-automation-science"].energy_required = data.raw.recipe["actual-automation-science"].energy_required + 10
+    end
+
+    if misc.difficulty == 3 then
+        rm.AddProduct("bot-sacrifice", "repair-pack", 10)
+    elseif misc.difficulty == 2 then
+        rm.AddProduct("bot-sacrifice", "repair-pack", 2)
+    end
+
 end
