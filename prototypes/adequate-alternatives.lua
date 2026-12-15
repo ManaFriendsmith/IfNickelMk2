@@ -82,6 +82,7 @@ data:extend({
         results = {
             {type="item", name=data.raw.item["flywheel"] and "flywheel" or "iron-gear-wheel", amount=data.raw.item["flywheel"] and 1 or 2}
         },
+        lasermill_vanilla = { helium = -1, unlock = "ferrous-wheel" },
         lasermill_dlc = { helium = -1, unlock = "ferrous-wheel" },
         allow_productivity=true
     },
@@ -309,13 +310,13 @@ if mods["BrassTacksMk2"] then
         },
         {
             type = "technology",
-            name = "invar-furnace",
+            name = "fast-motor",
             icon = "__base__/graphics/technology/advanced-material-processing.png",
             icon_size = 256,
-            prerequisites = {"invar-processing"},
+            prerequisites = {"lubricant"},
             unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
             effects = {
-                {type = "unlock-recipe", recipe="invar-furnace"}
+                {type = "unlock-recipe", recipe="fast-motor"}
             },
             enabled = false
         }
