@@ -402,7 +402,7 @@ if tune_up_data then
         categories = { "purification" },
         count = 10,
         energy_required = 10,
-        ingredients = { { { "nickel-plate", 5 }, { "nitric-acid", 50 }, { "calcite", 1 } }, { { "nickel-plate", 5 }, { "sulfuric-acid", 50 }, { "calcite", 1 } }, { { "stone", 1 }, { "nickel-ore", 5 } } }
+        ingredients = { { { "nickel-plate", 5 }, { "nitric-acid", 50 }, { "calcite", 1 } }, { { "nickel-plate", 5 }, { "sulfuric-acid", 50 }, { "calcite", 1 } }, { { "stone", 1 }, { "nickel-ore", 10 } } }
     }
 
     tune_up_data.recipes["invar-plate"] = {
@@ -416,7 +416,7 @@ if tune_up_data then
         categories = { "tuning-up" },
         count = 2,
         energy_required = 2,
-        ingredients = { { { "electromagnetic-coil", misc.difficulty * 3 } }, { { "electronic-circuit", 2 } } },
+        ingredients = { { { "electromagnetic-coil", misc.difficulty * 2 }, { "electronic-circuit", 1 } }, { { "electronic-circuit", 1 }, {"nickel-plate", 2} } },
         scrap_types = { { "electrical-scrap", 1 } },
         scrap_yield = 4
     }
