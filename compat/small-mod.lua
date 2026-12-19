@@ -152,7 +152,7 @@ if mods["AdequateAlternatives"] then
 
     rm.ReplaceIngredientProportional("difference-engine", "iron-stick", "electric-motor", 0.25)
 
-    rm.AddIngredient("stirling-engine", "high-pressure-valve")
+    rm.AddIngredient("stirling-engine", "high-pressure-valve", misc.difficulty == 3 and 2 or 1)
     if misc.difficulty > 1 and mods["BrassTacksMk2"] then
         rm.RemoveIngredient("stirling-engine", "burner-inserter", 1)
     else
@@ -196,4 +196,8 @@ if mods["AdequateAlternatives"] then
         rm.AddProduct("bot-sacrifice", "repair-pack", 2)
     end
 
+    if mods["ThemTharHillsMk2"] then
+        rm.ReplaceIngredientProportional("semiboloid-rotor", "copper-cable", "electromagnetic-coil", 2, 1)
+        rm.ReplaceIngredientProportional("calibrated-motor", "electronic-circuit", "electric-motor", 0.6)
+    end
 end

@@ -60,7 +60,7 @@ data:extend({
         name = "ferrous-wheel",
         icons = {
             {
-                icon = data.raw.item["flywheel"] and misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/brass-balls.png") or "__base__/graphics/icons/iron-gear-wheel.png",
+                icon = data.raw.item["flywheel"] and misc.VariableGraphicsPath("__BrassTacksMk2__/graphics", "icons/flywheel.png") or "__base__/graphics/icons/iron-gear-wheel.png",
                 icon_size = 64
             },
             {
@@ -338,6 +338,7 @@ if misc.difficulty > 1 then
     data.raw["mod-data"]["adequate-alternatives-techs"].data["arm-conversion"] = {name="arm-conversion", weight=10, fulgora=10}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["gimbaled-rocket-booster"] = {name="gimbaled-rocket-booster", weight=10, vulcanus=10, gleba=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["controlled-rocket-engine"] = {name="controlled-rocket-engine", weight=10, fulgora=10}
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["frying-robot-flame"] = {name="frying-robot-flame", weight=5, gleba=10, vulcanus=5, late=10}
 
     data:extend({
         {
@@ -455,7 +456,8 @@ if misc.difficulty > 1 then
                 {type="item", name="motorized-arm", amount=2},
                 {type="item", name="electronic-circuit", amount=1, independent_probability=0.5},
                 {type="item", name="iron-gear-wheel", amount=1, independent_probability=0.5}
-            }
+            },
+            main_product = "motorized-arm"
         },
         {
             type = "recipe",
@@ -486,7 +488,8 @@ if misc.difficulty > 1 then
                 {type="item", name="fast-inserter", amount=2},
                 {type="item", name="electric-motor", amount=1, independent_probability=0.5},
                 {type="item", name="iron-gear-wheel", amount=1, independent_probability=0.5}
-            }
+            },
+            main_product = "fast-inserter"
         },
         {
             type = "technology",
@@ -524,14 +527,14 @@ if misc.difficulty > 1 then
             energy_required = 15,
             auto_recycle = false,
             ingredients = {
-                { type = "item", name = "invar-valve", amount = 1 },
+                { type = "item", name = "high-pressure-valve", amount = 1 },
                 { type = "item", name = "engine-unit",    amount = 1 },
                 { type = "item", name = "invar-plate", amount = 5 }
             },
             results = {
-                { type = "item", name = "flying-robot-frame", amount = 1 }
+                { type = "item", name = "gimbaled-rocket-engine", amount = 1 }
             },
-            lasermill_dlc = { helium = -1, unlock = "quadcopter-robot-frame" },
+            lasermill_dlc = { helium = -1, unlock = "gimbaled-rocket-booster" },
             allow_productivity = true
         },
         {
@@ -575,9 +578,9 @@ if misc.difficulty > 1 then
                 { type = "item", name = "iron-gear-wheel", amount = 2 }
             },
             results = {
-                { type = "item", name = "flying-robot-frame", amount = 1 }
+                { type = "item", name = "gimbaled-rocket-engine", amount = 1 }
             },
-            lasermill_dlc = { helium = -1, unlock = "quadcopter-robot-frame" },
+            lasermill_dlc = { helium = -1, unlock = "controlled-rocket-engine" },
             allow_productivity = true
         },
         {
@@ -589,6 +592,52 @@ if misc.difficulty > 1 then
             unit = { time = 1, count = 1, ingredients = { { "dummy-tech-point", 1 } } },
             effects = {
                 { type = "unlock-recipe", recipe = "controlled-rocket-engine" }
+            },
+            enabled = false
+        },
+
+        {
+            type = "recipe",
+            name = "frying-robot-flame",
+            icons = {
+                {
+                    icon = "__base__/graphics/icons/flying-robot-frame.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__IfNickelMk2__/graphics/icons/gimbaled-rocket-engine.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = { 8, -8 }
+                }
+            },
+            categories = { "crafting" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 30,
+            auto_recycle = false,
+            ingredients = {
+                { type = "item", name = "invar-plate", amount = 2 },
+                { type = "item", name = "gimbaled-rocket-engine",    amount = 1 },
+                { type = "item", name = "rocket-fuel", amount = 1 },
+                { type = "item", name = "electronic-circuit", amount = 6 }
+            },
+            results = {
+                { type = "item", name = "flying-robot-frame", amount = 2 }
+            },
+            lasermill_dlc = { helium = -1, unlock = "frying-robot-flame" },
+            allow_productivity = true
+        },
+        {
+            type = "technology",
+            name = "frying-robot-flame",
+            icon = "__base__/graphics/technology/robotics.png",
+            icon_size = 256,
+            prerequisites = { "rocket-silo" },
+            unit = { time = 1, count = 1, ingredients = { { "dummy-tech-point", 1 } } },
+            effects = {
+                { type = "unlock-recipe", recipe = "frying-robot-flame" }
             },
             enabled = false
         }
@@ -926,7 +975,7 @@ if misc.difficulty == 3 then
         {
             type = "technology",
             name = "lunar-panel",
-            icon = "__base__/graphics/technology/plastics.png",
+            icon = "__base__/graphics/technology/solar-energy.png",
             icon_size = 256,
             prerequisites = { "advanced-circuit" },
             unit = { time = 1, count = 1, ingredients = { { "dummy-tech-point", 1 } } },
