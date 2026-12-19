@@ -394,7 +394,7 @@ data:extend({
     name = "grabber",
     icon = "__IfNickelMk2__/graphics/icons/grabber.png",
     subgroup = "intermediate-product",
-    order = "c[advanced-intermediates]-a0",
+    order = "c[advanced-intermediates]-c1",
     inventory_move_sound = item_sounds.mechanical_inventory_move,
     pick_sound = item_sounds.mechanical_inventory_pickup,
     drop_sound = item_sounds.mechanical_inventory_move,
