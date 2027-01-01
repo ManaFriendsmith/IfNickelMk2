@@ -185,10 +185,14 @@ if mods["AdequateAlternatives"] then
     if misc.difficulty == 3 then
         rm.AddProduct("actual-automation-science", "automation-science-pack", 3)
         data.raw.recipe["actual-automation-science"].energy_required = data.raw.recipe["actual-automation-science"].energy_required + 15
+
     else
         rm.AddProduct("actual-automation-science", "automation-science-pack", 2)
         data.raw.recipe["actual-automation-science"].energy_required = data.raw.recipe["actual-automation-science"].energy_required + 10
     end
+
+    rm.RemoveIngredient("reverse-generator", "repair-pack", 2)
+    rm.RemoveProduct("reverse-generator", "electric-engine-unit", 7)
 
     if misc.difficulty == 3 then
         rm.AddProduct("bot-sacrifice", "repair-pack", 10)
@@ -199,5 +203,17 @@ if mods["AdequateAlternatives"] then
     if mods["ThemTharHillsMk2"] then
         rm.ReplaceIngredientProportional("semiboloid-rotor", "copper-cable", "electromagnetic-coil", 2, 1)
         rm.ReplaceIngredientProportional("calibrated-motor", "electronic-circuit", "electric-motor", 0.6)
+
+        rm.ReplaceIngredientProportional("automated-motor-pack", "semiboloid-stator", "electric-motor")
+        rm.AddIngredient("depleted-battery", "nickel-plate", 1)
+
+        rm.AddIngredient("precision-inserter", "advanced-circuit", 1)
+    end
+
+    if mods["space-age"] then
+        rm.AddProduct("tungsten-caride", "tungsten-carbide", 2)
+        rm.AddIngredient("tungsten-caride", "tungsten-ore", 3)
+        rm.AddIngredient("tungsten-caride", "carbon", 2)
+        data.raw.recipe["tungsten-caride"].energy_required = data.raw.recipe["tungsten-caride"].energy_required + 2
     end
 end

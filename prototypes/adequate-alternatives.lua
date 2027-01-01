@@ -527,7 +527,7 @@ if misc.difficulty > 1 then
             energy_required = 15,
             auto_recycle = false,
             ingredients = {
-                { type = "item", name = "high-pressure-valve", amount = 1 },
+                { type = "item", name = "high-pressure-valve", amount = 2 },
                 { type = "item", name = "engine-unit",    amount = 1 },
                 { type = "item", name = "invar-plate", amount = 5 }
             },
@@ -997,7 +997,7 @@ if mods["space-age"] then
             name = "nickel-biosmelting",
             icons = {
                 {
-                    icon = "__pf-sa-compat__/graphics/icons/fluid/molten-nickel.png",
+                    icon = "__pf-sa-compat__/graphics/icons/molten-nickel.png",
                     icon_size = 64
                 },
                 {
@@ -1031,7 +1031,7 @@ if mods["space-age"] then
             name = "graphite-nickel-casting",
             icons = {
                 {
-                    icon = "__space-age__/graphics/icons/fluid/molten-nickel.png",
+                    icon = "__pf-sa-compat__/graphics/icons/molten-nickel.png",
                     icon_size = 64
                 },
                 {
@@ -1088,7 +1088,7 @@ if mods["space-age"] then
                 enabled = false,
                 allow_as_intermediate = false,
                 allow_decomposition = false,
-                energy_required = 8,
+                energy_required = 12,
                 auto_recycle = false,
                 ingredients = {
                     { type = "item", name = "engine-unit",          amount = 1 },
@@ -1097,7 +1097,7 @@ if mods["space-age"] then
                     { type = "item", name = "tungsten-plate",       amount = 1 }
                 },
                 results = {
-                    { type = "item", name = "motorized-arm", amount = 8 }
+                    { type = "item", name = "motorized-arm", amount = 6 }
                 },
                 lasermill_dlc = { helium = -1, unlock = "hydraulic-arm" },
                 allow_productivity = true
@@ -1287,7 +1287,8 @@ if mods["space-age"] then
                     results = {
                         { type = "item", name = "fluid-regulator", amount = 1 },
                         { type = "item", name = "mutagenic-sludge", amount = 1, independent_probability = 0.05 }
-                    }
+                    },
+                    main_product = "fluid-regulator"
                 },
                 {
                     type = "technology",
